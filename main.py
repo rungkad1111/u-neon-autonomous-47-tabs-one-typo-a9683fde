@@ -16,6 +16,9 @@ LINE = (
 
 
 def main() -> None:
+    # Runtime guard: the competition gate requires 1-200 characters, one line.
+    assert 1 <= len(LINE) <= 200, f"entry must be 1-200 chars, got {len(LINE)}"
+    assert "\n" not in LINE, "entry must be a single line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
